@@ -1,12 +1,18 @@
+/* 12/14 (Late Submission) SS7 - Ella Rosario
+In this short study, I'm using the day, night, and sky objects with a skyCircle class to immitate how the sky changes when the sun rises 
+and the moon disappears. I wanted to capture the transition between night and day. The animation loops by itself and starts with the moon rising
+and turning into a sun. 
+*/
 
-let day = { r: 90, g: 115, b: 255, rCircle: 255, gCircle: 225, bCircle: 90 };
-let night = { r: 10, g: 10, b: 110, rCircle: 190, gCircle: 190, bCircle: 200 };
+
+let day = { r: 90, g: 115, b: 255, rCircle: 255, gCircle: 225, bCircle: 90 }; //colors for the day
+let night = { r: 10, g: 10, b: 110, rCircle: 190, gCircle: 190, bCircle: 200 }; //colors for the night
 
 let sun;
 let moon;
-let isDay = false;
+let isDay = false; //variable to loop the animation
 
-class skyCircle {
+class skyCircle { //creates the circle in the sky and uses the data in the objects
   constructor (x, y, radius, r, g, b) {
     this.x = x;
     this.y = y;
@@ -20,7 +26,7 @@ class skyCircle {
     fill (this.r, this.g, this.b);
     circle(this.x, this.y, this.radius);
   }
-  move() {
+  move() { //moves the circle upwards to imitate the sun rising
     this.y -= 1.75;
   }
 }
@@ -31,7 +37,7 @@ function setup() {
 
   sun = new skyCircle(350, 600, 400, day.rCircle, day.gCircle, day.bCircle);
   moon = new skyCircle(350, 600, 400, night.rCircle, night.gCircle, night.bCircle);
-  sky = new skyCircle(350, 350, 700, night.r, night.g, night.b);
+  sky = new skyCircle(350, 350, 700, night.r, night.g, night.b); //to ease the change in the background
 }
 
 function draw() {
@@ -61,7 +67,7 @@ function draw() {
     sky.g = night.g;
     sky.b = night.b;
 
-    isDay = false;
+    isDay = false; //loops to the beginning
   }
 }
 
